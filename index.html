@@ -1,0 +1,302 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .pf-root { font-family: 'DM Sans', sans-serif; background: #0a0a0f; color: #f0ece4; overflow-x: hidden; padding-bottom: 3rem; }
+
+  .pf-hero { position: relative; padding: 3.5rem 2.5rem; border-bottom: 0.5px solid rgba(255,255,255,0.08); overflow: hidden; }
+  .pf-hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 420px; height: 420px; background: radial-gradient(ellipse, rgba(138,90,255,0.13) 0%, transparent 70%); pointer-events: none; }
+  .pf-hero-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; align-items: center; }
+  .pf-photo-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .pf-avatar-wrap { position: relative; display: inline-block; }
+  .pf-avatar { width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, #3b1fa8, #7c3aed); border: 2px solid rgba(167,139,250,0.45); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: #e9d5ff; overflow: hidden; }
+  .pf-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+  .pf-avatar-ring { position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid rgba(167,139,250,0.25); border-top-color: #7c3aed; animation: spin 8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pf-upload-label { font-size: 11px; color: rgba(167,139,250,0.75); cursor: pointer; border: 0.5px solid rgba(167,139,250,0.3); padding: 5px 14px; border-radius: 40px; letter-spacing: 0.1em; transition: all 0.2s; white-space: nowrap; }
+  .pf-upload-label:hover { border-color: #a78bfa; color: #a78bfa; }
+  .pf-text-col { display: flex; flex-direction: column; gap: 0.75rem; }
+  .pf-badge { display: inline-block; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #a78bfa; border: 0.5px solid rgba(167,139,250,0.4); padding: 5px 14px; border-radius: 40px; width: fit-content; }
+  .pf-name { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; line-height: 1.05; background: linear-gradient(135deg, #fff 30%, #a78bfa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .pf-title { font-size: 0.92rem; font-weight: 300; color: rgba(240,236,228,0.5); letter-spacing: 0.03em; line-height: 1.5; }
+  .pf-location { font-size: 13px; color: rgba(240,236,228,0.38); }
+  .pf-location span { color: #a78bfa; }
+  .pf-cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 0.4rem; }
+  .pf-btn { padding: 9px 20px; border-radius: 40px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; transition: all 0.2s; }
+  .pf-btn-primary { background: #7c3aed; color: #fff; }
+  .pf-btn-primary:hover { background: #6d28d9; }
+  .pf-btn-outline { background: transparent; color: #f0ece4; border: 0.5px solid rgba(240,236,228,0.25); }
+  .pf-btn-outline:hover { border-color: rgba(167,139,250,0.6); color: #a78bfa; }
+  .pf-stats { display: flex; gap: 2rem; padding-top: 2rem; margin-top: 2rem; border-top: 0.5px solid rgba(255,255,255,0.06); max-width: 820px; margin-left: auto; margin-right: auto; flex-wrap: wrap; justify-content: center; }
+  .pf-stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: #a78bfa; }
+  .pf-stat-lbl { font-size: 11px; color: rgba(240,236,228,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+  .pf-section { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.5rem 0; }
+  .pf-section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #7c3aed; margin-bottom: 1.2rem; }
+  .pf-section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: #f0ece4; margin-bottom: 1.2rem; }
+  .pf-about-text { font-size: 15px; line-height: 1.75; color: rgba(240,236,228,0.65); }
+  .pf-about-text strong { color: #a78bfa; font-weight: 500; }
+  .pf-mission { background: rgba(124,58,237,0.08); border: 0.5px solid rgba(124,58,237,0.25); border-radius: 12px; padding: 1.5rem; margin-top: 1rem; position: relative; overflow: hidden; }
+  .pf-mission::before { content: '"'; position: absolute; top: -10px; left: 16px; font-family: 'Playfair Display', serif; font-size: 6rem; color: rgba(124,58,237,0.15); line-height: 1; }
+  .pf-mission-text { font-size: 15px; line-height: 1.75; color: rgba(240,236,228,0.7); font-style: italic; position: relative; z-index: 1; }
+
+  /* SKILLS — category groups */
+  .pf-skills-groups { display: flex; flex-direction: column; gap: 1.5rem; }
+  .pf-skill-group-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(240,236,228,0.35); margin-bottom: 8px; }
+  .pf-skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pf-skill { font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 40px; }
+  .pf-skill-soft { background: rgba(167,139,250,0.1); border: 0.5px solid rgba(167,139,250,0.3); color: #c4b5fd; }
+  .pf-skill-biz { background: rgba(234,179,8,0.08); border: 0.5px solid rgba(234,179,8,0.25); color: #fbbf24; }
+  .pf-skill-mkt { background: rgba(16,185,129,0.08); border: 0.5px solid rgba(16,185,129,0.2); color: #6ee7b7; }
+
+  .pf-timeline { position: relative; padding-left: 1.5rem; }
+  .pf-timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 0; width: 0.5px; background: rgba(124,58,237,0.25); }
+  .pf-tl-item { position: relative; margin-bottom: 1.8rem; }
+  .pf-tl-dot { position: absolute; left: -1.5rem; top: 5px; width: 9px; height: 9px; background: #7c3aed; border-radius: 50%; transform: translateX(-4px); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
+  .pf-tl-date { font-size: 11px; color: #7c3aed; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .pf-tl-role { font-size: 15px; font-weight: 500; color: #f0ece4; margin-bottom: 2px; }
+  .pf-tl-org { font-size: 13px; color: rgba(240,236,228,0.45); margin-bottom: 6px; }
+  .pf-tl-desc { font-size: 13px; color: rgba(240,236,228,0.5); line-height: 1.6; }
+  .pf-ngo { background: rgba(16,185,129,0.07); border: 0.5px solid rgba(16,185,129,0.2); border-radius: 12px; padding: 1.2rem 1.5rem; margin-top: 1rem; display: flex; align-items: flex-start; gap: 14px; }
+  .pf-ngo-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(16,185,129,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+  .pf-ngo-title { font-size: 14px; font-weight: 500; color: #6ee7b7; margin-bottom: 3px; }
+  .pf-ngo-desc { font-size: 13px; color: rgba(240,236,228,0.5); line-height: 1.5; }
+  .pf-hiring { background: linear-gradient(120deg, rgba(124,58,237,0.18), rgba(99,102,241,0.1)); border: 0.5px solid rgba(124,58,237,0.3); border-radius: 12px; padding: 1.5rem; margin-top: 1rem; }
+  .pf-hiring-title { font-size: 15px; font-weight: 500; color: #f0ece4; margin-bottom: 0.8rem; }
+  .pf-roles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pf-role-tag { background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.12); color: rgba(240,236,228,0.7); font-size: 12px; padding: 5px 12px; border-radius: 6px; }
+  .pf-hiring-note { margin-top: 1rem; font-size: 12px; color: rgba(240,236,228,0.4); line-height: 1.7; }
+  .pf-hiring-note a { color: #a78bfa; text-decoration: none; }
+  .pf-edu-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 0.5rem; }
+  .pf-edu-card { background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 14px; }
+  .pf-edu-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .pf-edu-icon.bcom { background: rgba(124,58,237,0.15); }
+  .pf-edu-icon.mba { background: rgba(234,179,8,0.12); }
+  .pf-edu-degree { font-size: 14px; font-weight: 500; color: #f0ece4; margin-bottom: 2px; }
+  .pf-edu-school { font-size: 12px; color: rgba(240,236,228,0.45); }
+  .pf-edu-badge { margin-left: auto; font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
+  .pf-edu-badge.mba-badge { background: rgba(234,179,8,0.12); color: #fbbf24; border: 0.5px solid rgba(234,179,8,0.25); }
+  .pf-edu-badge.bcom-badge { background: rgba(124,58,237,0.12); color: #a78bfa; border: 0.5px solid rgba(124,58,237,0.25); }
+  .pf-connect { text-align: center; padding: 2.5rem 1.5rem; }
+  .pf-divider { max-width: 780px; margin: 2.5rem auto 0; border: none; border-top: 0.5px solid rgba(255,255,255,0.06); }
+
+  @media (max-width: 560px) {
+    .pf-hero-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .pf-badge, .pf-cta-row { justify-content: center; }
+  }
+</style>
+
+<div class="pf-root">
+
+  <!-- HERO -->
+  <div class="pf-hero">
+    <div class="pf-hero-inner">
+      <div class="pf-photo-col">
+        <div class="pf-avatar-wrap">
+        <img id="profilePreview" src="faijan birthday.png" alt="Profile Photo"
+          style="width:150px;height:150px;border-radius:50%;object-fit:cover;">
+          <div class="pf-avatar-ring"></div>
+        </div>
+        
+      </div>
+      <div class="pf-text-col">
+        <div class="pf-badge">Entrepreneur · Founder · Innovator</div>
+        <h1 class="pf-name">Faijan Khan</h1>
+        <p class="pf-title">Founder & CEO @ SrinqueX &nbsp;·&nbsp; Co-Founder @ AD Web Technology</p>
+        <p class="pf-location">📍 <span>Gwalior</span>, Madhya Pradesh, India</p>
+        <div class="pf-cta-row">
+          <button class="pf-btn pf-btn-primary" onclick="sendPrompt('Tell me more about Faijan Khan and SrinqueX')">Explore Work ↗</button>
+          <button class="pf-btn pf-btn-outline" onclick="sendPrompt('What roles is Faijan Khan hiring for?')">Open Roles</button>
+        </div>
+      </div>
+    </div>
+    <div class="pf-stats">
+      <div><div class="pf-stat-num">3+</div><div class="pf-stat-lbl">Years Building</div></div>
+      <div><div class="pf-stat-num">2</div><div class="pf-stat-lbl">Ventures Founded</div></div>
+      <div><div class="pf-stat-num">500+</div><div class="pf-stat-lbl">Connections</div></div>
+      <div><div class="pf-stat-num">1</div><div class="pf-stat-lbl">NGO Co-Founded</div></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="pf-section">
+    <p class="pf-section-label">About</p>
+    <div class="pf-mission">
+      <p class="pf-mission-text">I believe in purpose-driven leadership — where <strong>impact, empathy, and innovation</strong> go hand in hand. Building sustainable, scalable, and meaningful ventures that create real-world change.</p>
+    </div>
+    <p class="pf-about-text" style="margin-top:1.2rem;">Co-founder & Operations Head at <strong>AD Web Technology</strong> with a strong foundation in marketing strategy and execution. Bringing a blend of analytical thinking and on-ground leadership to drive business growth, team coordination, and operational excellence.</p>
+  </div>
+
+  <hr class="pf-divider"/>
+
+  <!-- SKILLS — updated, no tech -->
+  <div class="pf-section">
+    <p class="pf-section-label">Expertise</p>
+    <p class="pf-section-title">Skills & Strengths</p>
+    <div class="pf-skills-groups">
+
+      <div>
+        <div class="pf-skill-group-label">Soft Skills</div>
+        <div class="pf-skill-tags">
+          <span class="pf-skill pf-skill-soft">Leadership</span>
+          <span class="pf-skill pf-skill-soft">Communication</span>
+          <span class="pf-skill pf-skill-soft">Team Coordination</span>
+          <span class="pf-skill pf-skill-soft">Problem Solving</span>
+          <span class="pf-skill pf-skill-soft">Analytical Thinking</span>
+          <span class="pf-skill pf-skill-soft">Empathy</span>
+          <span class="pf-skill pf-skill-soft">Decision Making</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="pf-skill-group-label">Business & Operations</div>
+        <div class="pf-skill-tags">
+          <span class="pf-skill pf-skill-biz">Business Strategy</span>
+          <span class="pf-skill pf-skill-biz">Operations Management</span>
+          <span class="pf-skill pf-skill-biz">Startup Building</span>
+          <span class="pf-skill pf-skill-biz">Product Management</span>
+          <span class="pf-skill pf-skill-biz">Team Building</span>
+          <span class="pf-skill pf-skill-biz">Growth Strategy</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="pf-skill-group-label">Marketing</div>
+        <div class="pf-skill-tags">
+          <span class="pf-skill pf-skill-mkt">Digital Marketing</span>
+          <span class="pf-skill pf-skill-mkt">Social Media Marketing</span>
+          <span class="pf-skill pf-skill-mkt">Content Strategy</span>
+          <span class="pf-skill pf-skill-mkt">Brand Building</span>
+          <span class="pf-skill pf-skill-mkt">Campaign Management</span>
+          <span class="pf-skill pf-skill-mkt">Market Research</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="pf-divider"/>
+
+  <!-- EDUCATION -->
+  <div class="pf-section">
+    <p class="pf-section-label">Education</p>
+    <p class="pf-section-title">Academic Background</p>
+    <div class="pf-edu-grid">
+      <div class="pf-edu-card">
+        <div class="pf-edu-icon mba">🎓</div>
+        <div>
+          <div class="pf-edu-degree">Master of Business Administration — MBA</div>
+          <div class="pf-edu-school">Marketing Management</div>
+        </div>
+        <div class="pf-edu-badge mba-badge">MBA</div>
+      </div>
+      <div class="pf-edu-card">
+        <div class="pf-edu-icon bcom">📖</div>
+        <div>
+          <div class="pf-edu-degree">Bachelor of Commerce — BCom</div>
+          <div class="pf-edu-school">Jiwaji University (JU), Gwalior · Marketing Management</div>
+        </div>
+        <div class="pf-edu-badge bcom-badge">BCom</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="pf-divider"/>
+
+  <!-- EXPERIENCE -->
+  <div class="pf-section">
+    <p class="pf-section-label">Experience</p>
+    <p class="pf-section-title">Journey So Far</p>
+    <div class="pf-timeline">
+      <div class="pf-tl-item">
+        <div class="pf-tl-dot"></div>
+        <div class="pf-tl-date">Aug 2025 – Present · 8 mos</div>
+        <div class="pf-tl-role">Founder & CEO</div>
+        <div class="pf-tl-org">SrinqueX · Full-time · Gwalior (On-site)</div>
+        <div class="pf-tl-desc">Modern software & digital solutions company specializing in web development, custom software, and digital marketing.</div>
+      </div>
+      <div class="pf-tl-item">
+        <div class="pf-tl-dot"></div>
+        <div class="pf-tl-date">May 2025 – Present · 11 mos</div>
+        <div class="pf-tl-role">Media Manager</div>
+        <div class="pf-tl-org">Aapki Avaaj Ek Samajik Sangathan · Hybrid</div>
+        <div class="pf-tl-desc">Managing media and communications for a social welfare organisation.</div>
+      </div>
+      <div class="pf-tl-item">
+        <div class="pf-tl-dot"></div>
+        <div class="pf-tl-date">May 2023 – Present · 2 yrs 11 mos</div>
+        <div class="pf-tl-role">Co-Founder & Operations Head</div>
+        <div class="pf-tl-org">AD Web Technology · Self-employed · Gwalior</div>
+        <div class="pf-tl-desc">Leading operations and growth of a product-first IT startup building a disruptive platform in the vehicle service industry.</div>
+      </div>
+      <div class="pf-tl-item">
+        <div class="pf-tl-dot"></div>
+        <div class="pf-tl-date">Oct 2023 – Mar 2024 · 6 mos</div>
+        <div class="pf-tl-role">Social Media Manager</div>
+        <div class="pf-tl-org">AISHA Coaching Classes · Part-time · Gwalior</div>
+        <div class="pf-tl-desc">Managed social media presence and digital outreach for a coaching institute.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="pf-divider"/>
+
+  <!-- NGO -->
+  <div class="pf-section">
+    <p class="pf-section-label">Social Impact</p>
+    <p class="pf-section-title">Beyond Business</p>
+    <div class="pf-ngo">
+      <div class="pf-ngo-icon">🐾</div>
+      <div>
+        <div class="pf-ngo-title">Co-Founder — Selfless Bande</div>
+        <div class="pf-ngo-desc">An animal welfare NGO committed to caring for and protecting animals in need. Proof that entrepreneurship and empathy can build something truly meaningful together.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="pf-divider"/>
+
+  <!-- HIRING -->
+  <div class="pf-section">
+    <p class="pf-section-label">Opportunities</p>
+    <p class="pf-section-title">We're Hiring Interns</p>
+    <div class="pf-hiring">
+      <div class="pf-hiring-title">AD Web Technology — Open Intern Positions</div>
+      <div class="pf-roles">
+        <span class="pf-role-tag">UI/UX Design</span>
+        <span class="pf-role-tag">React / React Native</span>
+        <span class="pf-role-tag">PHP / CodeIgniter</span>
+        <span class="pf-role-tag">Digital Marketing</span>
+      </div>
+      <div class="pf-hiring-note">
+        Remote-first · Unpaid internship · Certificate + Recommendation for top contributors<br/>
+        Apply: <a href="mailto:career@adwebtechnology.com">career@adwebtechnology.com</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="pf-divider"/>
+
+  <!-- CONNECT -->
+  <div class="pf-connect">
+    <p class="pf-section-label" style="text-align:center; margin-bottom:0.5rem;">Connect</p>
+    <p class="pf-section-title" style="font-size:1.3rem; text-align:center;">Let's Build Together</p>
+    <div class="pf-cta-row" style="justify-content:center; margin-top:1rem;">
+      <button class="pf-btn pf-btn-primary" onclick="sendPrompt('How can I collaborate with Faijan Khan?')">Start a Conversation ↗</button>
+    </div>
+    <p style="margin-top:0.75rem; font-size:14px; color:rgba(240,236,228,0.4);">Jiwaji University (JU), Gwalior — BCom & MBA, Marketing Management</p>
+  </div>
+
+</div>
+
+<script>
+function loadPhoto(e) {
+  var file = e.target.files[0];
+  if (!file) return;
+  var r = new FileReader();
+  r.onload = function(ev) {
+    var el = document.getElementById('avatarEl');
+    el.innerHTML = '<img src="' + ev.target.result + '" alt="Faijan Khan"/>';
+  };
+  r.readAsDataURL(file);
+}
+</script>
